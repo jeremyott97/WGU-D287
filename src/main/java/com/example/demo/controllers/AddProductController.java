@@ -173,4 +173,23 @@ public class AddProductController {
         theModel.addAttribute("availparts",availParts);
         return "productForm";
     }
+    // Buy Product method that checks if inventory and routes to correct page if purchase is successful or not
+    @GetMapping("/buyProduct")
+        public String buyProduct(@RequestParam("productID") int theID, Model theModel){
+            ProductService productService = context.getBean(ProductServiceImpl.class);
+            Product product = productService.findById(theID);
+            if(product.getInv() > 0) {
+                product.setInv(product.getInv() - 1);
+                productService.save(product);
+            }
+            else{
+                return "unsuccessfulPurchase";
+            }
+            return "successfulPurchase";
+
+
+        }
+
+
+
 }
