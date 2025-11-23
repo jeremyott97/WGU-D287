@@ -47,6 +47,8 @@ public class BootStrapData implements CommandLineRunner {
         baseball.setInv(10);
         baseball.setPrice(5.0);
         baseball.setId(100L);
+        baseball.setMinInventory(1);
+        baseball.setMaxInventory(50);
         outsourcedPartRepository.save(baseball);
 
         OutsourcedPart baseballBat =  new OutsourcedPart();
@@ -55,6 +57,8 @@ public class BootStrapData implements CommandLineRunner {
         baseballBat.setInv(10);
         baseballBat.setPrice(25.0);
         baseballBat.setId(200L);
+        baseballBat.setMinInventory(1);
+        baseballBat.setMaxInventory(50);
         outsourcedPartRepository.save(baseballBat);
 
         OutsourcedPart baseballGlove =  new OutsourcedPart();
@@ -63,6 +67,8 @@ public class BootStrapData implements CommandLineRunner {
         baseballGlove.setInv(10);
         baseballGlove.setPrice(35.0);
         baseballGlove.setId(300L);
+        baseballGlove.setMinInventory(1);
+        baseballGlove.setMaxInventory(50);
         outsourcedPartRepository.save(baseballGlove);
 
         InhousePart baseballCap =  new InhousePart();
@@ -70,6 +76,8 @@ public class BootStrapData implements CommandLineRunner {
         baseballCap.setInv(10);
         baseballCap.setPrice(20.0);
         baseballCap.setId(400L);
+        baseballCap.setMinInventory(1);
+        baseballCap.setMaxInventory(50);
         partRepository.save(baseballCap);
 
         InhousePart baseballPants =  new InhousePart();
@@ -77,6 +85,8 @@ public class BootStrapData implements CommandLineRunner {
         baseballPants.setInv(10);
         baseballPants.setPrice(40.0);
         baseballPants.setId(500L);
+        baseballPants.setMinInventory(1);
+        baseballPants.setMaxInventory(50);
         partRepository.save(baseballPants);
 
        /*
