@@ -3,6 +3,7 @@ package com.example.demo.domain;
 import com.example.demo.validators.ValidDeletePart;
 
 import javax.persistence.*;
+import javax.validation.constraints.Max;
 import javax.validation.constraints.Min;
 import java.io.Serializable;
 import java.util.HashSet;
@@ -28,6 +29,11 @@ public abstract class Part implements Serializable {
     double price;
     @Min(value = 0, message = "Inventory value must be positive")
     int inv;
+    @Min(value = 0, message = "Inventory value must be positive")
+    int minInventory;
+    @Min(value = 0, message = "Inventory value must be positive")
+    @Max(value = 50, message = "Inventory value must not exceed 50")
+    int maxInventory;
 
     @ManyToMany
     @JoinTable(name="product_part", joinColumns = @JoinColumn(name="part_id"),
@@ -41,6 +47,8 @@ public abstract class Part implements Serializable {
         this.name = name;
         this.price = price;
         this.inv = inv;
+        this.minInventory = 0;
+        this.maxInventory = 50;
     }
 
     public Part(long id, String name, double price, int inv) {
@@ -48,6 +56,8 @@ public abstract class Part implements Serializable {
         this.name = name;
         this.price = price;
         this.inv = inv;
+        this.minInventory = 0;
+        this.maxInventory = 50;
     }
 
     public long getId() {
@@ -90,9 +100,22 @@ public abstract class Part implements Serializable {
         this.products = products;
     }
 
+    public int getMinInventory() {return minInventory;}
+
+    public void setMinInventory(int minInventory) {this.minInventory = minInventory;}
+
+    public int getMaxInventory() {return maxInventory;}
+
+    public void setMaxInventory(int maxInventory) {this.maxInventory = maxInventory;}
+
     public String toString(){
         return this.name;
     }
+
+    public boolean validInventory(){
+        return inv>=minInventory && inv<=maxInventory;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -108,3 +131,4 @@ public abstract class Part implements Serializable {
         return (int) (id ^ (id >>> 32));
     }
 }
+

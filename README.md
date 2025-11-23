@@ -16,4 +16,12 @@ E.  Add a sample inventory appropriate for your chosen store to the application.
 	Lines 44-80 created 5 sample parts
 	Lines 103-112 created 5 sample products
 
-	
+F.  Add a “Buy Now” button to your product list. Your “Buy Now” button must meet each of the following parameters:
+•  The “Buy Now” button must be next to the buttons that update and delete products.
+• The button should decrement the inventory of that product by one. It should not affect the inventory of any of the associated parts.
+•  Display a message that indicates the success or failure of a purchase
+	File: mainscreen.html line 85 created Buy Now button for products
+	File AddProductControler.java lines 177-188 made buyProduct method to check if there is inventory and route to successful or unsuccessful page accordingly
+	Created successfulPurchase.html and unsuccessfulPurchase.html to be the pages you are routed to in buyProduct method
+
+
