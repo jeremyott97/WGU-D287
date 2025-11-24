@@ -44,6 +44,7 @@ public class AddOutsourcedPartController {
         if(!part.validInventory()){
             if(part.getInv() < part.getMinInventory()){
                 bindingResult.rejectValue("inv","Invalid Inventory","Inventory below minimum amount");
+                return "OutsourcedPartForm";
             }
             else if(part.getInv() > part.getMaxInventory()){
                 bindingResult.rejectValue("inv","Invalid Inventory","Inventory above maximum amount");

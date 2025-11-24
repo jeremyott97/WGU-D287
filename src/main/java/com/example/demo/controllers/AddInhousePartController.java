@@ -43,6 +43,7 @@ public class AddInhousePartController{
         if(!part.validInventory()){
             if(part.getInv() < part.getMinInventory()){
                 theBindingResult.rejectValue("inv","Invalid Inventory","Inventory below minimum amount");
+                return "InhousePartForm";
             }
             else if(part.getInv() > part.getMaxInventory()){
                 theBindingResult.rejectValue("inv","Invalid Inventory","Inventory above maximum amount");
