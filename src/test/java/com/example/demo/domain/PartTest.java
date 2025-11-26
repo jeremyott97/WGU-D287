@@ -166,7 +166,8 @@ class PartTest {
         assertEquals(minInventory,partOut.getMinInventory());
     }
 
-    @Test testMaxInventory(){
+    @Test
+    void testMaxInventory(){
         int maxInventory = 50;
         partIn.setMaxInventory(maxInventory);
         assertEquals(maxInventory,partIn.getMaxInventory());
